@@ -1,149 +1,93 @@
-# Finance Dashboard
+# 💰 Finance Dashboard
 
-A full-stack personal finance application built to demonstrate modern backend architecture using **Node.js**, **Fastify**, **PostgreSQL**, and **Vue 3**.
+A full-stack personal finance dashboard built to demonstrate modern frontend and backend development practices.
 
-The goal of this project is not only to provide a clean user experience but also to showcase production-ready backend patterns such as layered architecture, validation, authentication, database modeling, testing, and Docker-based development.
+The project showcases a production-ready architecture using **Vue 3**, **Fastify**, **PostgreSQL**, and **Prisma**, with a strong focus on scalability, maintainability, and clean code.
 
-
-                         Frontend
-                  Vue 3 + Vite + Pinia
-                            │
-                     Axios HTTP Client
-                            │
-                 REST API (Fastify)
-                            │
-        ┌───────────────────┼───────────────────┐
-        │                   │                   │
- Authentication       Validation          Business Logic
-        │                   │                   │
-        └───────────────────┼───────────────────┘
-                            │
-                    Repository Layer
-                            │
-                        Prisma ORM
-                            │
-                       PostgreSQL
+> **Status:** 🚧 Under Development
 
 ---
 
-## Tech Stack
+# ✨ Features
 
-### Frontend
+## Current
 
-* Vue 3
-* Vite
-* TypeScript
-* Pinia
-* Vue Router
-* Axios
-* Tailwind CSS
+- Monorepo architecture
+- Vue 3 + TypeScript frontend
+- Fastify backend
+- PostgreSQL database
+- Prisma ORM
+- Docker development environment
+- Git hooks with Husky
+- Conventional Commits
+- ESLint & Prettier
 
-### Backend
+## Planned
 
-* Fastify
-* TypeScript
-* Prisma ORM
-* PostgreSQL
-* Zod
-* JWT Authentication
-
-### Development
-
-* Docker & Docker Compose
-* ESLint
-* Prettier
-* Vitest
-* GitHub Actions
+- User authentication (JWT)
+- Dashboard overview
+- Income & expense management
+- Categories
+- Accounts
+- Monthly reports
+- Charts and analytics
+- Responsive UI
+- Unit & Integration tests
+- CI/CD pipeline
 
 ---
 
-# Features
+# 🏗️ Architecture
 
-## Authentication
+```mermaid
+flowchart TD
 
-* User registration
-* User login
-* JWT authentication
-* Protected API routes
+    A[Vue 3 + Vite + Pinia]
+    B[Axios HTTP Client]
+    C[Fastify REST API]
 
-## Accounts
+    D[Authentication]
+    E[Validation]
+    F[Business Logic]
 
-* Create multiple accounts
-* Update balances
-* Delete accounts
+    G[Repository Layer]
+    H[Prisma ORM]
+    I[(PostgreSQL)]
 
-Examples:
+    A --> B
+    B --> C
 
-* Checking
-* Savings
-* Cash
-* Credit Card
+    C --> D
+    C --> E
+    C --> F
 
-## Categories
+    D --> G
+    E --> G
+    F --> G
 
-Manage custom income and expense categories.
-
-Examples:
-
-* Salary
-* Food
-* Transport
-* Shopping
-* Investments
-
-## Transactions
-
-* Create income
-* Create expenses
-* Edit transactions
-* Delete transactions
-* Search
-* Pagination
-* Filtering
-
-## Dashboard
-
-* Current balance
-* Monthly income
-* Monthly expenses
-* Expense breakdown by category
-* Recent transactions
+    G --> H
+    H --> I
+```
 
 ---
 
-## Project Structure
+# 📁 Project Structure
 
 ```text
 finance-dashboard/
 │
-├── frontend/                    # Vue 3 application
+├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── api/                 # Axios clients
-│   │   ├── assets/
-│   │   ├── components/          # Shared UI components
-│   │   ├── composables/         # Reusable Vue composables
-│   │   ├── layouts/
-│   │   ├── modules/             # Feature modules
-│   │   │   ├── auth/
-│   │   │   ├── dashboard/
-│   │   │   ├── accounts/
-│   │   │   ├── categories/
-│   │   │   └── transactions/
-│   │   ├── router/
-│   │   ├── stores/
-│   │   ├── types/
-│   │   └── utils/
 │   └── package.json
 │
-├── backend/                     # Fastify API
+├── backend/
 │   ├── prisma/
 │   │   ├── migrations/
-│   │   ├── schema.prisma
-│   │   └── seed.ts
+│   │   └── schema.prisma
 │   │
 │   ├── src/
 │   │   ├── config/
-│   │   ├── middleware/
 │   │   ├── plugins/
 │   │   ├── modules/
 │   │   │   ├── auth/
@@ -152,206 +96,158 @@ finance-dashboard/
 │   │   │   ├── categories/
 │   │   │   ├── transactions/
 │   │   │   └── dashboard/
-│   │   ├── lib/
-│   │   ├── types/
-│   │   ├── utils/
+│   │   │
+│   │   ├── shared/
 │   │   ├── app.ts
 │   │   └── server.ts
 │   │
-│   ├── tests/
 │   └── package.json
 │
-├── shared/                      # Shared types/constants
-│
-├── docker/
+├── shared/
 │
 ├── docker-compose.yml
-│
-├── package.json                 # Workspace configuration
-│
-└── README.md
-```
-
-### Backend Module Structure
-
-Every backend feature follows the same architecture.
-
-```text
-modules/
-└── transactions/
-    ├── transaction.routes.ts
-    ├── transaction.controller.ts
-    ├── transaction.service.ts
-    ├── transaction.repository.ts
-    ├── transaction.schema.ts
-    ├── transaction.types.ts
-    └── index.ts
-```
-
-### Layer Responsibilities
-
-```text
-HTTP Request
-      │
-      ▼
- Routes
-      │
-      ▼
- Controller
-      │
-      ▼
- Service
-      │
-      ▼
- Repository
-      │
-      ▼
- Prisma ORM
-      │
-      ▼
- PostgreSQL
-```
-
-| Layer      | Responsibility                       |
-| ---------- | ------------------------------------ |
-| Routes     | Register API endpoints               |
-| Controller | Handle HTTP request/response         |
-| Service    | Business rules and application logic |
-| Repository | Database access through Prisma       |
-| Prisma     | ORM and query generation             |
-| PostgreSQL | Data persistence                     |
-
-```
-```
-
-
-# Architecture
-
-```
-Vue
-
-↓
-
-REST API
-
-↓
-
-Fastify
-
-↓
-
-Business Logic
-
-↓
-
-Repository
-
-↓
-
-Prisma ORM
-
-↓
-
-PostgreSQL
-```
-
-Business rules live in the Service layer.
-
-Database access lives in the Repository layer.
-
-Controllers are responsible only for handling HTTP requests and responses.
-
----
-
-# Database
-
-Core entities
-
-* User
-* Account
-* Category
-* Transaction
-
-Relationships
-
-```
-User
-
-├── Accounts
-
-├── Categories
-
-└── Transactions
+├── README.md
+└── package.json
 ```
 
 ---
 
-# Running the project
+# 🛠️ Tech Stack
 
-Install dependencies
+| Layer | Technology |
+|--------|------------|
+| Frontend | Vue 3 |
+| Language | TypeScript |
+| Build Tool | Vite |
+| State Management | Pinia |
+| Routing | Vue Router |
+| Backend | Fastify |
+| ORM | Prisma |
+| Database | PostgreSQL |
+| Validation | Zod |
+| Authentication | JWT |
+| HTTP Client | Axios |
+| Containerization | Docker |
+| Testing | Vitest |
+| Linting | ESLint |
+| Formatting | Prettier |
+
+---
+
+# 🚀 Getting Started
+
+## Clone the repository
+
+```bash
+git clone git@github.com:flaviuskc/finance-dashboard.git
+```
+
+```bash
+cd finance-dashboard
+```
+
+---
+
+## Install dependencies
 
 ```bash
 npm install
 ```
 
-Start PostgreSQL
+---
+
+## Start PostgreSQL
 
 ```bash
 docker compose up -d
 ```
 
-Run database migrations
+---
+
+## Run the backend
 
 ```bash
-npm run prisma:migrate
-```
+cd backend
 
-Start backend
-
-```bash
-npm run dev
-```
-
-Start frontend
-
-```bash
 npm run dev
 ```
 
 ---
 
-# Future Improvements
+## Run the frontend
 
-* Budget planning
-* Savings goals
-* CSV import/export
-* Recurring transactions
-* Notifications
-* Multi-currency support
-* Email verification
-* OAuth login
-* Audit log
-* Reports export (PDF/Excel)
+```bash
+cd frontend
+
+npm run dev
+```
 
 ---
 
-# Learning Goals
+# 📌 Roadmap
 
-This project was created to strengthen backend development skills and demonstrate knowledge of:
-
-* REST API design
-* Authentication & Authorization
-* Relational database modeling
-* SQL through Prisma ORM
-* Layered architecture
-* Validation
-* Error handling
-* Testing
-* Docker
-* CI/CD
+- [x] Project setup
+- [x] Git workflow
+- [ ] Backend foundation
+- [ ] Database
+- [ ] Authentication
+- [ ] Accounts
+- [ ] Categories
+- [ ] Transactions
+- [ ] Dashboard
+- [ ] Charts
+- [ ] Tests
+- [ ] Docker production
+- [ ] CI/CD
 
 ---
 
-# License
+# 📖 Development Workflow
 
-MIT
+This project follows professional development practices:
+
+- Git Flow
+- Feature branches
+- Pull Requests
+- Conventional Commits
+- Husky Git Hooks
+- Commitlint
+- ESLint
+- Prettier
+
+Example:
+
+```text
+feat(auth): implement jwt authentication
+
+fix(api): validate refresh token
+
+refactor(transactions): simplify repository
+
+docs: update installation guide
+```
+
+---
+
+# 🎯 Project Goals
+
+Besides delivering a complete personal finance application, this project aims to demonstrate knowledge of:
+
+- Modern Vue architecture
+- REST API design
+- Fastify best practices
+- PostgreSQL data modeling
+- Prisma ORM
+- Authentication & Authorization
+- Clean Architecture principles
+- Feature-based project organization
+- Dockerized development
+- Automated code quality
+- Testing strategies
+- CI/CD workflows
+
+---
+
+# 📄 License
+
+This project is licensed under the MIT License.
