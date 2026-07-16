@@ -1,5 +1,12 @@
 # 💰 Finance Dashboard
 
+![Vue](https://img.shields.io/badge/Vue-3-42b883?logo=vuedotjs)
+![Fastify](https://img.shields.io/badge/Fastify-5-black?logo=fastify)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Prisma](https://img.shields.io/badge/Prisma-7-2D3748?logo=prisma)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-336791?logo=postgresql)
+![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker)
+
 A full-stack personal finance dashboard built to demonstrate modern frontend and backend development practices.
 
 The project showcases a production-ready architecture using **Vue 3**, **Fastify**, **PostgreSQL**, and **Prisma**, with a strong focus on scalability, maintainability, and clean code.
@@ -10,7 +17,7 @@ The project showcases a production-ready architecture using **Vue 3**, **Fastify
 
 # ✨ Features
 
-## Current
+## Implemented
 
 - Monorepo architecture
 - Vue 3 + TypeScript frontend
@@ -83,20 +90,11 @@ finance-dashboard/
 │
 ├── backend/
 │   ├── prisma/
-│   │   ├── migrations/
-│   │   └── schema.prisma
 │   │
 │   ├── src/
 │   │   ├── config/
 │   │   ├── plugins/
 │   │   ├── modules/
-│   │   │   ├── auth/
-│   │   │   ├── users/
-│   │   │   ├── accounts/
-│   │   │   ├── categories/
-│   │   │   ├── transactions/
-│   │   │   └── dashboard/
-│   │   │
 │   │   ├── shared/
 │   │   ├── app.ts
 │   │   └── server.ts
@@ -114,11 +112,9 @@ finance-dashboard/
 
 # 🛠️ Tech Stack
 
-| Layer | Technology |
+| Category | Stack |
 |--------|------------|
-| Frontend | Vue 3 |
-| Language | TypeScript |
-| Build Tool | Vite |
+| Frontend | Vue 3, TypeScript, Vite |
 | State Management | Pinia |
 | Routing | Vue Router |
 | Backend | Fastify |
@@ -129,20 +125,27 @@ finance-dashboard/
 | HTTP Client | Axios |
 | Containerization | Docker |
 | Testing | Vitest |
-| Linting | ESLint |
-| Formatting | Prettier |
+| Code Quality | ESLint, Prettier, Husky, Commitlint
 
 ---
 
 # 🚀 Getting Started
 
+## Prerequisites
+
+Before starting, make sure you have installed:
+
+- Node.js 26+
+- Docker Desktop
+- Git
+
+---
+
 ## Clone the repository
 
 ```bash
 git clone git@github.com:flaviuskc/finance-dashboard.git
-```
 
-```bash
 cd finance-dashboard
 ```
 
@@ -156,6 +159,25 @@ npm install
 
 ---
 
+## Configure environment variables
+
+Create the environment file:
+
+```text
+backend/.env
+```
+
+Example:
+
+```env
+PORT=3000
+
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/finance_dashboard"
+JWT_SECRET="your-secret-key"
+```
+
+---
+
 ## Start PostgreSQL
 
 ```bash
@@ -164,22 +186,37 @@ docker compose up -d
 
 ---
 
-## Run the backend
+## Run the application
 
 ```bash
-cd backend
-
 npm run dev
 ```
 
+This command starts both:
+
+- Frontend (Vite)
+- Backend (Fastify)
+
 ---
 
-## Run the frontend
+Open:
 
-```bash
-cd frontend
+Frontend
 
-npm run dev
+```text
+http://localhost:5173
+```
+
+Backend
+
+```text
+http://localhost:3000
+```
+
+Health Check
+
+```text
+http://localhost:3000/health
 ```
 
 ---
@@ -188,8 +225,8 @@ npm run dev
 
 - [x] Project setup
 - [x] Git workflow
-- [ ] Backend foundation
-- [ ] Database
+- [x] Backend foundation
+- [x] Database modeling
 - [ ] Authentication
 - [ ] Accounts
 - [ ] Categories
@@ -197,8 +234,8 @@ npm run dev
 - [ ] Dashboard
 - [ ] Charts
 - [ ] Tests
-- [ ] Docker production
 - [ ] CI/CD
+- [ ] Deployment
 
 ---
 
