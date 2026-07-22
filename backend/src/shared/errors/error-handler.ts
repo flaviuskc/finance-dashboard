@@ -1,5 +1,5 @@
 import { FastifyInstance } from "fastify";
-import { AppError } from "./app-error.js";
+import { AppError } from "./AppError.js";
 
 export function registerErrorHandler(app: FastifyInstance) {
   app.setErrorHandler((error, request, reply) => {
