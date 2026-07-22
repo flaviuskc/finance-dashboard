@@ -60,14 +60,11 @@ auth/
 ├── controllers/
 ├── mappers/
 ├── repositories/
+├── routes/
 ├── schemas/
 ├── services/
-├── auth.routes.ts
-├── auth.controller.ts
-├── auth.service.ts
-├── auth.repository.ts
-├── auth.types.ts
-├── jwt.types.ts
+├── types/
+├── utils/
 ├── index.ts
 └── README.md
 ```

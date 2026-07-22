@@ -5,6 +5,8 @@ import { registerErrorHandler } from "./shared/errors/error-handler.js";
 import prismaPlugin from "./plugins/prisma.js";
 import jwtPlugin from "./plugins/jwt.js";
 import authModule from "./modules/auth/index.js";
+import usersModule from "./modules/users/index.js";
+import authPlugin from "./plugins/auth.js";
 
 export async function buildApp() {
   const app = Fastify({
@@ -16,8 +18,11 @@ export async function buildApp() {
   await app.register(validatorPlugin);
   await app.register(prismaPlugin);
   await app.register(jwtPlugin);
+  await app.register(authPlugin);
+  
   await app.register(healthRoutes);
   await app.register(authModule);
+  await app.register(usersModule);
 
   return app;
 }

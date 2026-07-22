@@ -16,6 +16,8 @@ export class AuthService {
     const accessToken = await this.fastify.jwt.sign({
       sub: user.id,
       email: user.email,
+      iat: user.iat,
+      exp: user.exp,
     });
 
     return {
