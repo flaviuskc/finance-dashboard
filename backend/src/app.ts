@@ -1,4 +1,8 @@
 import Fastify from "fastify";
+import {
+  serializerCompiler,
+  validatorCompiler,
+} from "fastify-type-provider-zod";
 import { validatorPlugin } from "./plugins/validator.js";
 import { healthRoutes } from "./modules/health/health.routes.js";
 import { registerErrorHandler } from "./shared/errors/error-handler.js";
@@ -12,6 +16,9 @@ export async function buildApp() {
   const app = Fastify({
     logger: true,
   });
+
+  await app.setValidatorCompiler(validatorCompiler);
+  await app.setSerializerCompiler(serializerCompiler);
 
   registerErrorHandler(app);
 

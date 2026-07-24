@@ -1,31 +1,19 @@
-import { FastifyReply, FastifyRequest } from "fastify";
-import { registerSchema, loginSchema } from "../schemas/auth.schema.js";
+import { FastifyReply } from "fastify";
+import { BodyRequest } from "../../../shared/types/http.js";
 import { AuthService } from "../services/auth.service.js";
-import { BadRequestError } from "../../../shared/errors/BadRequestError.js";
+import { LoginInput, RegisterInput } from "../schemas/auth.schema.js";
 
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  async register(request: FastifyRequest, reply: FastifyReply) {
-    const result = registerSchema.safeParse(request.body);
-
-    if (!result.success) {
-      throw new BadRequestError(result.error.message);
-    }
-
-    const response = await this.authService.register(result.data);
+  async register(request: BodyRequest<RegisterInput>, reply: FastifyReply) {
+    const response = await this.authService.register(request.body);
 
     return reply.status(201).send(response);
   }
 
-  async login(request: FastifyRequest, reply: FastifyReply) {
-    const result = loginSchema.safeParse(request.body);
-
-    if (!result.success) {
-      throw new BadRequestError(result.error.message);
-    }
-
-    const response = await this.authService.login(result.data);
+  async login(request: BodyRequest<LoginInput>, reply: FastifyReply) {
+    const response = await this.authService.login(request.body);
 
     return reply.status(200).send(response);
   }

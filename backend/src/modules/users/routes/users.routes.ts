@@ -1,10 +1,13 @@
 import { FastifyInstance } from "fastify";
+import { ZodTypeProvider } from "fastify-type-provider-zod";
 import { UsersController } from "../controllers/users.controller.js";
 import { UsersRepository } from "../repositories/users.repository.js";
 import { UsersService } from "../services/users.service.js";
-import { currentUserSchema } from "../schemas/users.schema.js";
+import { currentUserResponseSchema } from "../schemas/users.schema.js";
 
 export async function usersRoutes(fastify: FastifyInstance) {
+  const app = fastify.withTypeProvider<ZodTypeProvider>();
+  
   const usersRepository = new UsersRepository(fastify.prisma);
 
   const usersService = new UsersService(
@@ -14,13 +17,13 @@ export async function usersRoutes(fastify: FastifyInstance) {
 
   const usersController = new UsersController(usersService);
 
-  fastify.get(
+  app.get(
     "/me", 
     {
       preHandler: [fastify.authenticate],
       schema: {
         response: {
-          200: currentUserSchema,
+          200: currentUserResponseSchema,
         },
       },
     },

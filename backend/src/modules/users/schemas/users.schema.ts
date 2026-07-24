@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const currentUserSchema = z.object({
+export const currentUserResponseSchema = z.object({
   id: z.uuid("Invalid user ID"),
   name: z
     .string()
@@ -14,4 +14,4 @@ export const currentUserSchema = z.object({
     .toLowerCase()
 });
 
-export type CurrentUserInput = z.infer<typeof currentUserSchema>;
+export type CurrentUserInput = z.infer<typeof currentUserResponseSchema>;

@@ -1,7 +1,5 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { UsersService } from "../services/users.service.js";
-import { currentUserSchema } from "../schemas/users.schema.js";
-import { BadRequestError } from "../../../shared/errors/BadRequestError.js";
 
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
