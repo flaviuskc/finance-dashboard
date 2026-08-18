@@ -1,6 +1,6 @@
 import { PrismaClient } from "../generated/prisma/client";
 import type { FastifyRequest, FastifyReply } from "fastify";
-import type { JwtPayload } from "../modules/auth/types/jwt.types.js";
+import type { JwtPayload, JwtUser } from "../modules/auth/types/jwt.types.js";
 import "@fastify/jwt";
 
 declare module "fastify" {
@@ -13,6 +13,6 @@ declare module "fastify" {
 declare module "@fastify/jwt" {
   interface FastifyJWT {
     payload: JwtPayload;
-    user: JwtPayload;
+    user: JwtUser;
   }
 }

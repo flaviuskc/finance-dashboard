@@ -4,7 +4,6 @@ import { hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";
 
 export function registerErrorHandler(app: FastifyInstance) {
   app.setErrorHandler((error, request, reply) => {
-
     if (hasZodFastifySchemaValidationErrors(error)) {
       const errors = Object.fromEntries(
         error.validation.map((issue) => [
@@ -20,6 +19,18 @@ export function registerErrorHandler(app: FastifyInstance) {
     }
 
     if (error instanceof AppError) {
+      return reply.status(error.statusCode).send({
+        message: error.message,
+      });
+    }
+
+    if (
+      error instanceof Error &&
+      "statusCode" in error &&
+      typeof error.statusCode === "number" &&
+      error.statusCode >= 400 &&
+      error.statusCode < 500
+    ) {
       return reply.status(error.statusCode).send({
         message: error.message,
       });

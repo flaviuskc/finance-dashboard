@@ -27,5 +27,16 @@ export const loginSchema = z.object({
   password: z.string().min(1, "Password is required"),
 });
 
+export const authUserSchema = z.object({
+  id: z.uuid("Invalid user ID"),
+  name: z.string(),
+  email: z.email("Invalid email address"),
+});
+
+export const authResponseSchema = z.object({
+  accessToken: z.string(),
+  user: authUserSchema,
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;

@@ -2,11 +2,11 @@ import bcrypt from "bcrypt";
 
 const SALT_ROUNDS = 12;
 
-export async function hashPassword(password: string): Promise<string> {
+export async function hashValue(password: string): Promise<string> {
   return bcrypt.hash(password, SALT_ROUNDS);
 }
 
-export async function verifyPassword(
+export async function verifyValue(
   password: string,
   passwordHash: string,
 ): Promise<boolean> {

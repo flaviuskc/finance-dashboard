@@ -28,4 +28,42 @@ export class AuthRepository {
       },
     });
   }
+
+  async createRefreshToken(data: {
+    userId: string;
+    hashedToken: string;
+    expiresAt: Date;
+  }) {
+    return this.prisma.refreshToken.create({
+      data,
+    });
+  }
+
+  async findRefreshTokenByHash(hashedToken: string) {
+    return this.prisma.refreshToken.findFirst({
+      where: {
+        hashedToken,
+      },
+    });
+  }
+
+  async deleteRefreshToken(id: string): Promise<boolean> {
+    const result = await this.prisma.refreshToken.deleteMany({
+      where: {
+        id,
+      },
+    });
+
+    return result.count > 0;
+  }
+
+  async deleteExpiredRefreshTokens() {
+    return this.prisma.refreshToken.deleteMany({
+      where: {
+        expiresAt: {
+          lt: new Date(),
+        },
+      },
+    });
+  }
 }
