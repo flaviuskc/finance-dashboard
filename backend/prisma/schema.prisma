@@ -53,8 +53,24 @@ model User {
   accounts     Account[]
   categories   Category[]
   transactions Transaction[]
+  refresh_tokens RefreshToken[]
 
   @@map("users")
+}
+
+model RefreshToken {
+  id         String   @id @default(cuid())
+  hashedToken  String @map("hashed_token")
+
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+
+  userId      String
+  user        User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_token")
 }
 
 model Account {

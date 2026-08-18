@@ -1,0 +1,20 @@
+info:
+  name: Get current user logged in
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/users/me"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4ZDY0MmMwZC0zZjcwLTQzNmUtODIyZi1lMmZjOWMwM2EwZjQiLCJlbWFpbCI6ImFudG9uaW9AZXhhbXBsZS5jb20iLCJpYXQiOjE3ODQ3NDAxNTQsImV4cCI6MTc4NDc0MTA1NH0.JHUyiqXwsWwtX7o5-mNZjcu-exNcy6YoTy_lYkCBsdY
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
